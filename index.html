@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Reps Tracker</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#f5c518">
+  <meta name="theme-color" content="#b66cff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Reps Tracker">
@@ -13,9 +13,9 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0d1f0f; --card: #122015; --gold: #f5c518;
-    --green-bright: #25b043; --text: #f0ede8;
-    --muted: #6a8a6e; --track: #1e3522; --radius: 20px;
+    --bg: #160d20; --card: #21142d; --gold: #b66cff;
+    --green-bright: #77ed38; --text: #f3eafa;
+    --muted: #a696b7; --track: #39234c; --radius: 20px;
   }
   body {
     background: var(--bg); color: var(--text);
@@ -24,7 +24,7 @@
     align-items: center; padding: 0 0 48px; overflow-x: hidden;
     transition: background 0.8s ease;
   }
-  body.day-complete { --bg: #062e10; --card: #0a3d16; --track: #0f4a1c; --muted: #5aaa6e; background: var(--bg); }
+  body.day-complete { --bg: #182b14; --card: #25203a; --track: #33492c; --muted: #a2c88b; background: var(--bg); }
 
   header {
     width: 100%; padding: 20px 24px 14px;
@@ -39,7 +39,7 @@
   /* Settings overlay */
   .settings-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.65); align-items: flex-end; justify-content: center; }
   .settings-overlay.open { display: flex; }
-  .settings-sheet { background: #122015; border-radius: 24px 24px 0 0; padding: 28px 24px 48px; width: 100%; max-width: 480px; border-top: 1px solid #1e3522; max-height: 85vh; overflow-y: auto; }
+  .settings-sheet { background: #21142d; border-radius: 24px 24px 0 0; padding: 28px 24px 48px; width: 100%; max-width: 480px; border-top: 1px solid #39234c; max-height: 85vh; overflow-y: auto; }
   .settings-title { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 24px; }
   .settings-section-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
   .settings-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
@@ -48,7 +48,7 @@
   .settings-control { display: flex; align-items: center; gap: 12px; }
   .settings-val { font-size: 22px; font-weight: 800; color: var(--gold); min-width: 40px; text-align: center; }
   .settings-step { width: 36px; height: 36px; border-radius: 10px; background: var(--track); color: var(--text); border: none; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
-  .settings-step:active { background: #2a4a30; }
+  .settings-step:active { background: #52346c; }
   .settings-divider { width: 100%; height: 1px; background: var(--track); margin-bottom: 20px; }
 
   /* Activity picker */
@@ -59,12 +59,12 @@
     text-align: center; cursor: pointer; transition: all 0.15s; text-transform: uppercase;
     letter-spacing: 0.06em; line-height: 1.3; -webkit-tap-highlight-color: transparent;
   }
-  .activity-chip.selected-a { border-color: #f5c518; color: #f5c518; background: #2a2008; }
-  .activity-chip.selected-b { border-color: #25b043; color: #25b043; background: #082e12; }
+  .activity-chip.selected-a { border-color: #b66cff; color: #b66cff; background: #35204c; }
+  .activity-chip.selected-b { border-color: #77ed38; color: #77ed38; background: #18341a; }
   .activity-chip:active { opacity: 0.7; }
   .activity-note { font-size: 11px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
 
-  .settings-done { width: 100%; background: var(--gold); color: #0d1f0f; border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; margin-top: 8px; -webkit-tap-highlight-color: transparent; }
+  .settings-done { width: 100%; background: var(--gold); color: #160d20; border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; margin-top: 8px; -webkit-tap-highlight-color: transparent; }
   .settings-done:active { opacity: 0.85; }
 
   /* Summary */
@@ -77,12 +77,12 @@
 
   .day-banner { width: calc(100% - 48px); background: var(--green-bright); border-radius: 14px; padding: 12px 20px; margin-bottom: 18px; display: none; align-items: center; justify-content: center; gap: 8px; }
   .day-banner.show { display: flex; }
-  .day-banner-text { font-size: 14px; font-weight: 800; color: #062e10; letter-spacing: 0.06em; text-transform: uppercase; }
+  .day-banner-text { font-size: 14px; font-weight: 800; color: #182b14; letter-spacing: 0.06em; text-transform: uppercase; }
 
   /* Wheels */
   .wheels-row { display: flex; gap: 14px; width: calc(100% - 48px); margin-bottom: 18px; }
   .exercise-card { flex: 1; background: var(--card); border-radius: var(--radius); padding: 18px 12px 14px; display: flex; flex-direction: column; align-items: center; border: 1px solid var(--track); transition: border-color 0.3s, background 0.3s; }
-  .exercise-card.done { background: #0d2214; border-color: var(--green-bright); }
+  .exercise-card.done { background: #26351e; border-color: var(--green-bright); }
   .exercise-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
   .exercise-card.done .exercise-label { color: var(--green-bright); }
   .wheel-wrap { position: relative; width: 136px; height: 136px; margin-bottom: 12px; touch-action: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; }
@@ -132,7 +132,7 @@
   .stats-row-val { font-size: 18px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
   .streak-fire { font-size: 16px; margin-right: 4px; }
 
-  .complete-flash { position: fixed; inset: 0; background: rgba(37,176,67,0.15); pointer-events: none; opacity: 0; transition: opacity 0.5s; z-index: 100; }
+  .complete-flash { position: fixed; inset: 0; background: rgba(119,237,56,0.15); pointer-events: none; opacity: 0; transition: opacity 0.5s; z-index: 100; }
   .complete-flash.show { opacity: 1; }
 
   /* Hidden haptic toggle (iOS Taptic hack) */
@@ -141,6 +141,18 @@
   @media (min-width: 480px) {
     .wheels-row, .summary-strip, .action-row, .week-panel, .day-banner, .week-stats-panel { max-width: 420px; }
   }
+  [hidden] { display: none !important; }
+  .settings-select { background: var(--track); color: var(--text); border: 1px solid var(--muted); border-radius: 10px; padding: 9px; font-size: 15px; }
+  .wheels-row.single .exercise-card { padding: 22px 12px 18px; min-width: 0; }
+  .wheels-row.single .wheel-wrap { width: min(210px, 62vw); height: min(210px, 62vw); }
+  .wheels-row.single .wheel-count { font-size: 48px; }
+  .wheels-row.single .exercise-label { font-size: 13px; }
+  .wheels-row.single .wheel-of { font-size: 14px; }
+  .wheels-row.single .lap-dot { width: 9px; height: 9px; }
+  .exercise-card { min-width: 0; }
+  .wheel-wrap { max-width: 100%; }
+  .week-stats-panel:not(.single) .stat-card.highlight { grid-column: 1 / -1; }
+  .week-stats-panel.single .stats-grid { grid-template-columns: 1fr 1fr; }
 </style>
 </head>
 <body>
@@ -154,13 +166,16 @@
   <div class="settings-sheet">
     <div class="settings-title">⚙️ Settings</div>
 
-    <div class="settings-section-label">Activity A (Gold wheel)</div>
+    <div class="settings-row"><div class="settings-label">Number of wheels</div><select class="settings-select" id="wheelCount" onchange="setWheelCount(this.value)"><option value="1">One wheel</option><option value="2">Two wheels</option></select></div>
+    <div class="settings-row"><div class="settings-label">First day of week</div><select class="settings-select" id="weekStart" onchange="setWeekStart(this.value)"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select></div>
+    <div class="settings-divider"></div>
+    <div class="settings-section-label">Activity A (Purple wheel)</div>
     <div class="activity-grid" id="activityGridA"></div>
 
-    <div class="settings-section-label">Activity B (Green wheel)</div>
-    <div class="activity-grid" id="activityGridB"></div>
+    <div id="activityBSettings"><div class="settings-section-label">Activity B (Green wheel)</div>
+    <div class="activity-grid" id="activityGridB"></div></div>
 
-    <div class="activity-note">Tap to select. Gold = left wheel, Green = right wheel.</div>
+    <div class="activity-note">Tap to select. Purple = first wheel, Green = second wheel.</div>
     <div class="settings-divider"></div>
 
     <div class="settings-section-label">Daily Targets</div>
@@ -173,7 +188,7 @@
       </div>
     </div>
     <div class="settings-divider"></div>
-    <div class="settings-row">
+    <div class="settings-row" id="targetBSettings">
       <div><div class="settings-label" id="targetLabelB">Activity B</div><div class="settings-sublabel">Reps per day</div></div>
       <div class="settings-control">
         <button class="settings-step" onclick="adjustTarget('b',-10)">−</button>
@@ -216,7 +231,7 @@
   <div class="exercise-card" id="card-a">
     <div class="exercise-label" id="label-a">Push Ups</div>
     <div class="wheel-wrap" id="wheel-a">
-      <canvas class="wheel-canvas" id="canvas-a" width="272" height="272"></canvas>
+      <canvas class="wheel-canvas" id="canvas-a" width="440" height="440"></canvas>
       <div class="wheel-center">
         <div class="wheel-count" id="count-a">0</div>
         <div class="wheel-of" id="of-a">of 50</div>
@@ -227,7 +242,7 @@
   <div class="exercise-card" id="card-b">
     <div class="exercise-label" id="label-b">Sit Ups</div>
     <div class="wheel-wrap" id="wheel-b">
-      <canvas class="wheel-canvas" id="canvas-b" width="272" height="272"></canvas>
+      <canvas class="wheel-canvas" id="canvas-b" width="440" height="440"></canvas>
       <div class="wheel-center">
         <div class="wheel-count" id="count-b">0</div>
         <div class="wheel-of" id="of-b">of 50</div>
@@ -247,7 +262,7 @@
     <span class="week-title">Weekly Progress</span>
     <div class="week-totals">
       <div class="week-stat"><div class="week-stat-num" id="weekA">0</div><div class="week-stat-label" id="weekLabelA">Push</div></div>
-      <div class="week-stat"><div class="week-stat-num" id="weekB">0</div><div class="week-stat-label" id="weekLabelB">Sit</div></div>
+      <div class="week-stat" id="weekBBlock"><div class="week-stat-num" id="weekB">0</div><div class="week-stat-label" id="weekLabelB">Sit</div></div>
     </div>
   </div>
   <div class="day-strip" id="dayStrip"></div>
@@ -261,7 +276,7 @@
       <div class="stat-card-val" id="statsWeekA">0</div>
       <div class="stat-card-sub">this week</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" id="statsBBlock">
       <div class="stat-card-label" id="statsLabelB">Sit Ups</div>
       <div class="stat-card-val" id="statsWeekB">0</div>
       <div class="stat-card-sub">this week</div>
@@ -270,11 +285,6 @@
       <div class="stat-card-label">Total Reps</div>
       <div class="stat-card-val" id="statsTotal">0</div>
       <div class="stat-card-sub">this week</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-label">Days Hit</div>
-      <div class="stat-card-val" id="statsDaysHit">0 / 0</div>
-      <div class="stat-card-sub">target achieved</div>
     </div>
   </div>
   <div class="stats-row-single">
@@ -304,8 +314,8 @@ const ACTIVITIES = [
   { id: 'lunges',   label: 'Lunges',    short: 'Lunge' },
 ];
 
-const LAP_COLORS_A = ['#c47f00','#e0a800','#f5c518','#ffe066','#fff0a0'];
-const LAP_COLORS_B = ['#0a5c1e','#0f8c2c','#25b043','#4dd966','#a0f0a0'];
+const LAP_COLORS_A = ['#7830b0','#9649dd','#b66cff','#d39aff','#e8caff'];
+const LAP_COLORS_B = ['#326c15','#4ba51e','#77ed38','#9af65c','#cbffad'];
 
 function lapColor(type, lapIndex) {
   const palette = type === 'a' ? LAP_COLORS_A : LAP_COLORS_B;
@@ -406,6 +416,19 @@ let state = (() => {
   targets: { a: 50, b: 50 },
   activities: { a: 'pushups', b: 'situps' }
 };
+if (state.wheelCount !== 2) state.wheelCount = 1;
+if (!Number.isInteger(state.weekStart) || state.weekStart < 0 || state.weekStart > 6) state.weekStart = 1;
+function twoWheels() { return state.wheelCount === 2; }
+function totalReps(d) { return (d.a||0) + (twoWheels() ? (d.b||0) : 0); }
+function completeDay(d) { return !d.rest && (d.a||0)>=getTarget('a') && (!twoWheels() || (d.b||0)>=getTarget('b')); }
+function updateLayout() {
+  const single = !twoWheels();
+  ['card-b','activityBSettings','targetBSettings','weekBBlock','statsBBlock'].forEach(id => document.getElementById(id).hidden = single);
+  document.querySelector('.wheels-row').classList.toggle('single', single);
+  document.querySelector('.week-stats-panel').classList.toggle('single', single);
+}
+function setWheelCount(v) { state.wheelCount = Number(v) === 2 ? 2 : 1; save(); render(); }
+function setWeekStart(v) { state.weekStart = Number(v); save(); render(); }
 if (!state.targets)    state.targets    = { a: 50, b: 50 };
 if (!state.activities) state.activities = { a: 'pushups', b: 'situps' };
 
@@ -419,7 +442,7 @@ function todayKey() {
 }
 function getWeekKeys() {
   const now = new Date(), monday = new Date(now);
-  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  monday.setDate(now.getDate() - ((now.getDay() - state.weekStart + 7) % 7));
   return Array.from({ length: 7 }, (_, i) => {
     const d = new Date(monday); d.setDate(monday.getDate() + i);
     return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
@@ -445,7 +468,7 @@ function drawWheel(type, continuousReps) {
   const START = -Math.PI / 2, FULL = Math.PI * 2;
 
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, FULL);
-  ctx.strokeStyle = '#1e3522'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke();
+  ctx.strokeStyle = '#39234c'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke();
 
   if (done) {
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, FULL);
@@ -471,7 +494,7 @@ function drawWheel(type, continuousReps) {
   const dotX = cx + R * Math.cos(START), dotY = cy + R * Math.sin(START);
   ctx.beginPath(); ctx.arc(dotX, dotY, SW * 0.22, 0, FULL);
   const cl2 = Math.min(Math.floor(continuousReps / 10), totalLaps - 1);
-  ctx.fillStyle = continuousReps > 0 ? lapColor(type, cl2) : '#1e3522';
+  ctx.fillStyle = continuousReps > 0 ? lapColor(type, cl2) : '#39234c';
   ctx.fill();
 }
 
@@ -526,7 +549,7 @@ function initWheel(type) {
       if (reachedTarget) {
         triggerFlash();
         const t2 = getToday();
-        const bothDone = (t2.a||0) >= getTarget('a') && (t2.b||0) >= getTarget('b');
+        const bothDone = completeDay(t2);
         if (bothDone) playDayComplete(); else playLapComplete();
       }
     }
@@ -567,6 +590,8 @@ function triggerFlash() {
 let settingsTempA = null, settingsTempB = null;
 
 function openSettings() {
+  document.getElementById('wheelCount').value = state.wheelCount;
+  document.getElementById('weekStart').value = state.weekStart;
   settingsTempA = state.activities.a;
   settingsTempB = state.activities.b;
   document.getElementById('setAVal').textContent = getTarget('a');
@@ -648,16 +673,16 @@ function renderWheel(type) {
 function renderSummary() {
   const today = getToday();
   const tA = getTarget('a'), tB = getTarget('b');
-  const dailyTarget = tA + tB;
-  const total = (today.a||0) + (today.b||0);
-  const dayDone = !today.rest && (today.a||0) >= tA && (today.b||0) >= tB;
+  const dailyTarget = tA + (twoWheels() ? tB : 0);
+  const total = totalReps(today);
+  const dayDone = completeDay(today);
 
   document.getElementById('todayTotal').textContent = total;
   document.getElementById('dailyTargetDisplay').textContent = dailyTarget;
   const wasComplete = document.body.classList.contains('day-complete');
   document.body.classList.toggle('day-complete', dayDone);
   document.getElementById('dayBanner').classList.toggle('show', dayDone);
-  if (dayDone && !wasComplete) { pulseWheel('a', true); pulseWheel('b', true); }
+  if (dayDone && !wasComplete) { pulseWheel('a', true); if (twoWheels()) pulseWheel('b', true); }
 
   const actA = getActivity('a'), actB = getActivity('b');
   document.getElementById('weekLabelA').textContent = actA.short;
@@ -665,18 +690,14 @@ function renderSummary() {
 
   const weekKeys = getWeekKeys();
   const tk = todayKey();
-  let wA=0, wB=0, daysActive=0, streak=0, daysRemainingInWeek=0;
+  let wA=0, wB=0, streak=0, daysRemainingInWeek=0;
 
   weekKeys.forEach((k) => {
     const d = state.days[k] || {a:0,b:0,rest:false};
     if (!d.rest) {
-      wA += d.a||0; wB += d.b||0;
-      const tot = (d.a||0)+(d.b||0);
-      if (tot > 0) daysActive++;
-      if ((d.a||0)>=tA && (d.b||0)>=tB) { if (k <= tk) streak++; }
-      else if (k < tk) streak = 0;
+      wA += d.a||0; wB += twoWheels() ? (d.b||0) : 0;
     }
-    if (k >= tk) daysRemainingInWeek++;
+    if (weekKeys.indexOf(k) >= weekKeys.indexOf(tk)) daysRemainingInWeek++;
   });
 
   document.getElementById('weekA').textContent = wA;
@@ -687,7 +708,15 @@ function renderSummary() {
   document.getElementById('statsLabelA').textContent = actA.label;
   document.getElementById('statsLabelB').textContent = actB.label;
   document.getElementById('statsTotal').textContent = wA + wB;
-  document.getElementById('statsDaysHit').textContent = `${streak} / ${daysActive}`;
+  const cursor = new Date();
+  if (!completeDay(today) && !today.rest) cursor.setDate(cursor.getDate()-1);
+  for (let i=0; i<=Object.keys(state.days).length; i++) {
+    const key = `${cursor.getFullYear()}-${cursor.getMonth()+1}-${cursor.getDate()}`;
+    const day = state.days[key];
+    if (!day || (!day.rest && !completeDay(day))) break;
+    if (!day.rest) streak++;
+    cursor.setDate(cursor.getDate()-1);
+  }
   document.getElementById('statsStreak').textContent = streak > 0 ? `${streak} day${streak!==1?'s':''}` : '0 days';
 
   const weeklyTarget = dailyTarget * 7;
@@ -706,20 +735,20 @@ function renderSummary() {
   strip.innerHTML = '';
   weekKeys.forEach((k, i) => {
     const d = state.days[k] || {a:0,b:0,rest:false};
-    const tot = (d.a||0)+(d.b||0);
+    const tot = totalReps(d);
     const isToday = k === tk;
-    const complete = !d.rest && (d.a||0)>=tA && (d.b||0)>=tB;
+    const complete = completeDay(d);
     const pct = d.rest ? 0 : Math.min(tot/dailyTarget, 1);
 
     const cell = document.createElement('div'); cell.className = 'day-cell';
-    const lbl = document.createElement('div'); lbl.className = 'day-label'; lbl.textContent = DAYS[i];
+    const lbl = document.createElement('div'); lbl.className = 'day-label'; lbl.textContent = DAYS[(i + state.weekStart + 6) % 7];
     if (isToday) lbl.style.color = 'var(--gold)';
     const barWrap = document.createElement('div'); barWrap.className = 'day-bar-wrap';
     const bar = document.createElement('div');
     bar.className = 'day-bar'+(isToday?' today':'')+(complete?' complete':'');
     bar.style.height = d.rest?'100%':`${Math.max(pct*100,0)}%`;
     if (d.rest) { bar.style.background='#1a1030'; bar.style.opacity='0.6'; }
-    else if (!complete && !isToday && tot>0) bar.style.background='#7a6209';
+    else if (!complete && !isToday && tot>0) bar.style.background='#8450ac';
     barWrap.appendChild(bar);
     const num = document.createElement('div'); num.className = 'day-num';
     if (d.rest) { num.textContent='Rest'; num.style.color='#c4b5fd'; }
@@ -730,6 +759,7 @@ function renderSummary() {
 }
 
 function render() {
+  updateLayout();
   document.getElementById('headerDate').textContent =
     new Date().toLocaleDateString('en-AU', {weekday:'short',day:'numeric',month:'short'});
   const actA = getActivity('a'), actB = getActivity('b');
