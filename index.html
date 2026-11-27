@@ -613,7 +613,7 @@ function closeSettingsIfOutside(e) {
 }
 function adjustTarget(type, delta) {
   const k = type === 'a' ? 'a' : 'b';
-  const next = Math.max(10, Math.min(100, getTarget(k) + delta));
+  const next = Math.max(10, Math.min(1000, getTarget(k) + delta));
   state.targets[k] = next;
   save();
   document.getElementById(`set${type==='a'?'A':'B'}Val`).textContent = next;
